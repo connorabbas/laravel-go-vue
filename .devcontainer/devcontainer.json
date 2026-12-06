@@ -6,11 +6,6 @@
     "remoteUser": "developer",
     "shutdownAction": "stopCompose",
     "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/initializeCommand.sh"],
-    "portsAttributes": {
-        "8000": { "onAutoForward": "ignore" },
-        "5173": { "onAutoForward": "ignore" }
-    },
-    "otherPortsAttributes": { "onAutoForward": "ignore" },
     "mounts": [
         "type=bind,source=${localEnv:HOME}/.ssh,target=/home/developer/.ssh,readonly",
         "type=bind,source=${localEnv:HOME}/.gitconfig,target=/home/developer/.gitconfig,readonly",
