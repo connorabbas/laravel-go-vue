@@ -1,0 +1,67 @@
+{
+    "name": "Laravel Go",
+    "dockerComposeFile": "../docker-compose.dev.yml",
+    "service": "app",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "developer",
+    "shutdownAction": "stopCompose",
+    "initializeCommand": "mkdir -p \"$HOME/go/pkg/mod\" \"$HOME/.cache/go-build\" \"$HOME/.npm\"",
+    "portsAttributes": {
+        "8000": { "onAutoForward": "ignore" },
+        "5173": { "onAutoForward": "ignore" }
+    },
+    "otherPortsAttributes": { "onAutoForward": "ignore" },
+    "mounts": [
+        "type=bind,source=/home/${localEnv:USER}/.ssh,target=/home/developer/.ssh,readonly",
+        "type=bind,source=/home/${localEnv:USER}/.gitconfig,target=/home/developer/.gitconfig,readonly",
+        //"type=bind,source=/home/${localEnv:USER}/.claude,target=/home/developer/.claude",
+        //"type=bind,source=/home/${localEnv:USER}/.claude.json,target=/home/developer/.claude.json",
+        "type=bind,source=/home/${localEnv:USER}/.config/opencode,target=/home/developer/.config/opencode",
+        "type=bind,source=/home/${localEnv:USER}/.local/share/opencode,target=/home/developer/.local/share/opencode",
+        "type=bind,source=/home/${localEnv:USER}/.local/state/opencode,target=/home/developer/.local/state/opencode"
+    ],
+    "remoteEnv": {
+        "TZ": "America/Chicago",
+        "PATH": "/home/developer/.laravel/bin:/home/developer/.local/bin:/home/developer/.opencode/bin:${containerEnv:PATH}"
+    },
+    "onCreateCommand": "/bin/bash /workspace/.devcontainer/onCreateCommand.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "golang.go",
+                "anthropic.claude-code",
+                "Vue.volar",
+                "hollowtree.vue-snippets",
+                "VoidZero.vite-plus-extension-pack",
+                "bradlc.vscode-tailwindcss",
+                "EditorConfig.EditorConfig",
+                "mikestead.dotenv"
+            ],
+            "settings": {
+                "remote.autoForwardPorts": false,
+                "go.toolsManagement.autoUpdate": true,
+                "editor.formatOnSave": true,
+                "editor.formatOnSaveMode": "file",
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.oxc": "explicit"
+                },
+                "js/ts.tsdk.path": "node_modules/typescript/lib",
+                "editor.linkedEditing": true,
+                "js/ts.preferences.quoteStyle": "single",
+                "js/ts.format.semicolons": "remove",
+                "oxc.disableNestedConfig": true,
+                "oxc.fmt.disableNestedConfig": true,
+                "[javascript]": {
+                    "editor.defaultFormatter": "oxc.oxc-vscode"
+                },
+                "[typescript]": {
+                    "editor.defaultFormatter": "oxc.oxc-vscode"
+                },
+                "[vue]": {
+                    "editor.defaultFormatter": "oxc.oxc-vscode",
+                    "editor.tabSize": 4
+                }
+            }
+        }
+    }
+}

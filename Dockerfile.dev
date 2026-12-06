@@ -1,0 +1,44 @@
+FROM node:24-trixie AS node
+
+FROM golang:1.27-trixie
+
+ARG USERNAME=developer
+ARG USER_UID=1000
+ARG USER_GID=1000
+
+# Node.js + npm from the official Node image (no Debian nodejs/npm packages).
+COPY --from=node /usr/local/bin/ /usr/local/bin/
+COPY --from=node /usr/local/lib/node_modules/ /usr/local/lib/node_modules/
+COPY --from=node /usr/local/include/node/ /usr/local/include/node/
+
+# Base user only; tooling (Laravel CLI, Claude Code, OpenCode, apt packages)
+# is installed by .devcontainer/onCreateCommand.sh.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends sudo ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid "$USER_GID" "$USERNAME" \
+    && useradd --uid "$USER_UID" --gid "$USER_GID" --create-home --shell /bin/bash "$USERNAME" \
+    && echo "$USERNAME ALL=(root) NOPASSWD:ALL" > "/etc/sudoers.d/$USERNAME" \
+    && chmod 0440 "/etc/sudoers.d/$USERNAME" \
+    && mkdir -p \
+        /go/pkg/mod \
+        /go/bin \
+        /workspace \
+        "/home/$USERNAME/.config" \
+        "/home/$USERNAME/.local/bin" \
+        "/home/$USERNAME/.local/share" \
+        "/home/$USERNAME/.local/state" \
+        "/home/$USERNAME/.cache/go-build" \
+        "/home/$USERNAME/.npm" \
+    && chown -R "$USER_UID:$USER_GID" /go /workspace "/home/$USERNAME"
+
+ENV GOPATH=/go \
+    GOMODCACHE=/go/pkg/mod \
+    GOCACHE=/home/${USERNAME}/.cache/go-build \
+    GOTOOLCHAIN=local \
+    PATH=/home/${USERNAME}/.laravel/bin:/home/${USERNAME}/.local/bin:/home/${USERNAME}/.opencode/bin:/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+WORKDIR /workspace
+USER ${USERNAME}
+
+CMD ["sleep", "infinity"]

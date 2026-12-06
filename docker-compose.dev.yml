@@ -1,0 +1,73 @@
+name: laravel-go
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        USER_UID: ${USER_ID:-1000}
+        USER_GID: ${GROUP_ID:-1000}
+    init: true
+    working_dir: /workspace
+    command: sleep infinity
+    environment:
+      TZ: America/Chicago
+      # Container networking overrides; application settings are loaded from .env.
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8000
+    volumes:
+      - .:/workspace
+      # Shared with host machine (and any other container that mounts the same paths).
+      - ${HOME}/go/pkg/mod:/go/pkg/mod
+      - ${HOME}/.cache/go-build:/home/developer/.cache/go-build
+      - ${HOME}/.npm:/home/developer/.npm
+    depends_on:
+      postgres:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik_proxy
+      # Go app
+      - traefik.http.routers.laravel-go.rule=Host(`${APP_DOMAIN:-laravel-go.localhost}`)
+      - traefik.http.routers.laravel-go.entrypoints=web
+      - traefik.http.routers.laravel-go.service=laravel-go
+      - traefik.http.services.laravel-go.loadbalancer.server.port=8000
+      # Vite dev server (assets + HMR websocket)
+      - traefik.http.routers.laravel-go-vite.rule=Host(`${VITE_DOMAIN:-vite.${APP_DOMAIN:-laravel-go.localhost}}`)
+      - traefik.http.routers.laravel-go-vite.entrypoints=web
+      - traefik.http.routers.laravel-go-vite.service=laravel-go-vite
+      - traefik.http.services.laravel-go-vite.loadbalancer.server.port=5173
+    networks:
+      - app
+      - proxy
+
+  postgres:
+    image: postgres:18-trixie
+    restart: unless-stopped
+    labels:
+      # Traefik exposes containers by default; keep the DB internal-only.
+      - traefik.enable=false
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-laravel}
+      POSTGRES_USER: ${DB_USERNAME:-laravel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-laravel}
+    volumes:
+      # Postgres 18+ images keep data under /var/lib/postgresql/<major>/...
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - app
+
+volumes:
+  postgres-data:
+
+networks:
+  app:
+  proxy:
+    name: traefik_proxy
+    external: true
