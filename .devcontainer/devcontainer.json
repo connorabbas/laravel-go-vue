@@ -29,7 +29,6 @@
         "vscode": {
             "extensions": [
                 "golang.go",
-                "anthropic.claude-code",
                 "Vue.volar",
                 "hollowtree.vue-snippets",
                 "VoidZero.vite-plus-extension-pack",
