@@ -17,6 +17,37 @@ Laravel for Go is a full-stack web framework built for ambitious applications. W
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Local Inertia SSR
+
+`laravel dev` runs Go, the queue worker, and Vite. With `INERTIA_SSR=true`,
+Vite renders the initial Vue page; no separate Node SSR process is needed in development.
+
+The app container must reach the Vite URL written to `public/hot`.
+`docker-compose.dev.yml` maps `VITE_DOMAIN` (default `vite.laravel-go.localhost`)
+to Docker's host gateway using `extra_hosts`. This sends Go's SSR requests to
+Traefik's host-published HTTP port instead of container loopback. Browser requests
+continue using the same Vite URL; no Traefik network alias is needed.
+
+After changing this mapping, recreate the app container (or use VS Code's
+**Dev Containers: Rebuild Container**) and restart `laravel dev`.
+Traefik must publish port 80 on an address reachable from Docker's host gateway.
+If you customize `VITE_DOMAIN`, also update `VITE_DEV_SERVER_URL` to match.
+
+From the app container, verify:
+
+```sh
+curl -fsS http://vite.laravel-go.localhost/@vite/client
+curl -fsS http://127.0.0.1:8000/ | grep 'data-server-rendered="true"'
+```
+
+The second command must show rendered page HTML, not just an empty `#app`.
+Laravel falls back to client rendering when SSR fails, so a working browser page
+alone does not verify SSR.
+
+For production, run `npm run build:ssr` and supervise `npm run ssr` alongside Go.
+Do not deploy `public/hot`. Go defaults to the renderer at
+`http://127.0.0.1:13714`; set `INERTIA_SSR_URL` if it runs in another container.
+
 ## Learning Laravel
 
 Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).

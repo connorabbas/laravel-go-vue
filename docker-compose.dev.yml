@@ -16,6 +16,9 @@ services:
       # Container networking overrides; application settings are loaded from .env.
       SERVER_HOST: 0.0.0.0
       SERVER_PORT: 8000
+    extra_hosts:
+      # Go's SSR requests must reach host-published Traefik, not container loopback.
+      - "${VITE_DOMAIN:-vite.${APP_DOMAIN:-laravel-go.localhost}}:host-gateway"
     volumes:
       - .:/workspace
       # Shared with host machine (and any other container that mounts the same paths).
