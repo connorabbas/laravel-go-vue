@@ -39,6 +39,7 @@ This is a full-stack Laravel for Go application with an Inertia + Vue + TypeScri
 Load the relevant skill under `.agents/skills/` when working on these areas:
 
 - `writing-laravel-go-apps` — Locating version-matched framework docs, application structure, resource handlers, action functions, and Go style.
+- `upgrading-laravel-go` — Upgrading Laravel for Go, applying version-matched upgrade guides, and verifying the application.
 - `database-and-models` — Models, queries, relationships, forward-only migrations, schema builder, and factories.
 - `validation-and-input` — Typed request bodies (`r.Validate`), query structs (`r.Query`), `validation.For` rules, and custom rules.
 - `auth-and-authorization` — Session/request authentication, `models.CurrentUser`, `auth.Ability` policies, and permission checks.
