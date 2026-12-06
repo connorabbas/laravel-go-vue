@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
 echo '==> System packages'
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends \
@@ -21,5 +23,9 @@ echo "node $(node -v)  npm $(npm -v)"
 # "$HOME/.local/bin/claude" --version
 "$HOME/.opencode/bin/opencode" --version || opencode --version
 pg_isready -h postgres -U "${DB_USERNAME:-laravel}"
+
+echo '==> Project dependencies'
+go mod download
+npm ci
 
 echo '==> Done'

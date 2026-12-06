@@ -15,10 +15,6 @@
         "type=bind,source=${localEnv:HOME}/.local/share/opencode,target=/home/developer/.local/share/opencode",
         "type=bind,source=${localEnv:HOME}/.local/state/opencode,target=/home/developer/.local/state/opencode"
     ],
-    "remoteEnv": {
-        "TZ": "America/Chicago",
-        "PATH": "/home/developer/.laravel/bin:/home/developer/.local/bin:/home/developer/.opencode/bin:${containerEnv:PATH}"
-    },
     "onCreateCommand": ["/bin/bash", "${containerWorkspaceFolder}/.devcontainer/onCreateCommand.sh"],
     "customizations": {
         "vscode": {
