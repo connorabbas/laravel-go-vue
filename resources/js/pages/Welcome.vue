@@ -2,7 +2,6 @@
 import laravel from '../../images/laravel.svg'
 
 const props = defineProps<{
-    laravelVersion: string
     test: number
 }>()
 
@@ -19,7 +18,7 @@ const docs = 'https://laravel.com/go/docs'
             />
             <div class="flex flex-col gap-2">
                 <h1 class="text-xl font-medium">Laravel for Go</h1>
-                <p class="text-sm text-[#706f6c]">v{{ props.laravelVersion }} &middot; Inertia + Vue</p>
+                <p class="text-sm text-[#706f6c]">Inertia + Vue</p>
             </div>
 
             {{ props.test }}
