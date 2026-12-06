@@ -5,7 +5,7 @@
     "workspaceFolder": "/workspace",
     "remoteUser": "developer",
     "shutdownAction": "stopCompose",
-    "initializeCommand": "mkdir -p \"$HOME/go/pkg/mod\" \"$HOME/.cache/go-build\" \"$HOME/.npm\"",
+    "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/initializeCommand.sh"],
     "portsAttributes": {
         "8000": { "onAutoForward": "ignore" },
         "5173": { "onAutoForward": "ignore" }
@@ -24,7 +24,7 @@
         "TZ": "America/Chicago",
         "PATH": "/home/developer/.laravel/bin:/home/developer/.local/bin:/home/developer/.opencode/bin:${containerEnv:PATH}"
     },
-    "onCreateCommand": "/bin/bash /workspace/.devcontainer/onCreateCommand.sh",
+    "onCreateCommand": ["/bin/bash", "${containerWorkspaceFolder}/.devcontainer/onCreateCommand.sh"],
     "customizations": {
         "vscode": {
             "extensions": [
