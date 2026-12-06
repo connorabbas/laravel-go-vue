@@ -12,13 +12,13 @@
     },
     "otherPortsAttributes": { "onAutoForward": "ignore" },
     "mounts": [
-        "type=bind,source=/home/${localEnv:USER}/.ssh,target=/home/developer/.ssh,readonly",
-        "type=bind,source=/home/${localEnv:USER}/.gitconfig,target=/home/developer/.gitconfig,readonly",
-        //"type=bind,source=/home/${localEnv:USER}/.claude,target=/home/developer/.claude",
-        //"type=bind,source=/home/${localEnv:USER}/.claude.json,target=/home/developer/.claude.json",
-        "type=bind,source=/home/${localEnv:USER}/.config/opencode,target=/home/developer/.config/opencode",
-        "type=bind,source=/home/${localEnv:USER}/.local/share/opencode,target=/home/developer/.local/share/opencode",
-        "type=bind,source=/home/${localEnv:USER}/.local/state/opencode,target=/home/developer/.local/state/opencode"
+        "type=bind,source=${localEnv:HOME}/.ssh,target=/home/developer/.ssh,readonly",
+        "type=bind,source=${localEnv:HOME}/.gitconfig,target=/home/developer/.gitconfig,readonly",
+        //"type=bind,source=${localEnv:HOME}/.claude,target=/home/developer/.claude",
+        //"type=bind,source=${localEnv:HOME}/.claude.json,target=/home/developer/.claude.json",
+        "type=bind,source=${localEnv:HOME}/.config/opencode,target=/home/developer/.config/opencode",
+        "type=bind,source=${localEnv:HOME}/.local/share/opencode,target=/home/developer/.local/share/opencode",
+        "type=bind,source=${localEnv:HOME}/.local/state/opencode,target=/home/developer/.local/state/opencode"
     ],
     "remoteEnv": {
         "TZ": "America/Chicago",
