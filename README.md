@@ -22,6 +22,10 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
 
+## Frontend checks
+
+After a fresh `npm ci`, run `npm run build` before `npm run types:check`. The build generates the Nuxt UI component declarations used by the typecheck. Run `npm run build:ssr` to build both client and server assets.
+
 ## Code of Conduct
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).

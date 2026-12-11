@@ -1,8 +1,10 @@
 import inertia from '@inertiajs/vite'
-import tailwindcss from '@tailwindcss/vite'
+import ui from '@nuxt/ui/vite'
 import vue from '@vitejs/plugin-vue'
 import laravel from 'laravel-vite-plugin'
 import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus'
+
+const generatedTypes = ['auto-imports.d.ts', 'components.d.ts', 'resources/js/types/nuxt-ui.d.ts']
 
 export default defineConfig(({ mode, isSsrBuild }) => {
     // https://vite.dev/config/#using-environment-variables-in-config
@@ -12,7 +14,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
 
     return {
         lint: {
-            ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**'],
+            ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', ...generatedTypes],
             options: { denyWarnings: true, typeAware: true, typeCheck: true },
         },
         fmt: {
@@ -22,12 +24,18 @@ export default defineConfig(({ mode, isSsrBuild }) => {
             semi: false,
             singleAttributePerLine: true,
             htmlWhitespaceSensitivity: 'ignore',
-            ignorePatterns: ['**/*.md', 'resources/views/**', 'docker-compose*.yml', '.devcontainer/**'],
+            ignorePatterns: [
+                '**/*.md',
+                'resources/views/**',
+                'docker-compose*.yml',
+                '.devcontainer/**',
+                ...generatedTypes,
+            ],
         },
         plugins: lazyPlugins(() => [
             laravel({
                 input: ['resources/css/app.css', 'resources/js/app.ts'],
-                ssr: 'resources/js/app.ts',
+                ssr: 'resources/js/ssr.ts',
                 refresh: false,
                 detectTls: false,
             }),
@@ -40,7 +48,87 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                     },
                 },
             }),
-            tailwindcss(),
+            ui({
+                router: 'inertia',
+                autoImport: false,
+                icon: {
+                    clientBundle: {
+                        icons: ['simple-icons:github'],
+                        scan: {
+                            globInclude: ['resources/js/**/*.{vue,ts,js}'],
+                        },
+                    },
+                },
+                components: {
+                    dts: 'resources/js/types/nuxt-ui.d.ts',
+                },
+                ui: {
+                    colors: {
+                        primary: 'sky',
+                        neutral: 'mist',
+                    },
+                    button: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    badge: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    input: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    select: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    textarea: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    selectMenu: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    inputMenu: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    inputNumber: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    inputTags: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    inputDate: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    inputTime: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                    pinInput: {
+                        defaultVariants: {
+                            variant: 'soft',
+                        },
+                    },
+                },
+            }),
         ]),
         ssr: isSsrBuild ? { noExternal: true } : undefined,
         server: {
