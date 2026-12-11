@@ -4,6 +4,7 @@ paths:
   - 'handlers/**'
   - 'resources/views/**'
   - 'resources/js/app.ts'
+  - 'resources/js/ssr.ts'
   - 'resources/js/layouts/**'
   - 'resources/js/types/global.d.ts'
 ---
@@ -24,7 +25,7 @@ Update `resources/js/types/global.d.ts` whenever a shared prop or the flash shap
 ## Render and title pages
 `inertia.Render` is for pages that use only shared props; `inertia.RenderPage` is for pages with typed local props from `presenters/`. Component names resolve to `resources/js/pages/<name>.vue` with exact casing.
 
-Set page titles and metadata on the server with `head.Merge`; `serverHead: true` means no client-side title callback and no `AppHead.vue`. Keep the single `resources/js/app.ts` entry and the automatic page resolver.
+Set page titles and metadata on the server with `head.Merge`; `serverHead: true` means no client-side title callback and no `AppHead.vue`. Resolve client and server pages from the same `resources/js/pages` directory.
 
 ## Flash one typed envelope
 Flash one envelope under `inertia.Flash(r, "message", ...)`:
@@ -67,11 +68,11 @@ Match the exact CSRF error on Inertia web requests only, return `303`, and flash
 ## Server-side rendering
 SSR is opt-in with `INERTIA_SSR=true`. Development Vite serves the renderer at `/__inertia_ssr`; production builds with `npm run build:ssr`, ships `public/build` and `bootstrap/ssr`, and runs `npm run ssr` beside Go and the queue worker. The renderer defaults to `127.0.0.1:13714`; set `INERTIA_SSR_URL` when it runs elsewhere.
 
-`resources/js/app.ts` creates one application in both paths:
+`resources/js/app.ts` initializes the client application:
 
 - Hydrate `createSSRApp` over the `data-server-rendered` mount.
-- Use `createApp` for a normal client mount and return a fresh SSR app when `el` is `null`.
+- Use `createApp` for a normal client mount.
 
-Both paths render `components/AppRoot.vue` around the Inertia component and install the Inertia and Nuxt UI Vue plugins. Keep the Go HTML root, `{{.Head}}`/`{{.Body}}`, the mount ID, and the page asset lookup in `resources/views/app.html`. Set the early `dark` class there from the Nuxt UI/VueUse `vueuse-color-scheme` storage key with a system-preference fallback, and isolate the Inertia mount container.
+`resources/js/ssr.ts` creates a fresh Vue app and Unhead instance per request, and appends `renderSSRHead` output to the Inertia response for Nuxt UI's color variables. Both entries render `components/AppRoot.vue` around the Inertia component and install the Inertia and Nuxt UI Vue plugins. Keep the Go HTML root, `{{.Head}}`/`{{.Body}}`, the mount ID, and the page asset lookup in `resources/views/app.html`. Set the early `dark` class there from the Nuxt UI/VueUse `vueuse-color-scheme` storage key with a system-preference fallback, and isolate the Inertia mount container.
 
 Server and first client renders must match: start browser-dependent state with a deterministic value and initialize it after mount.

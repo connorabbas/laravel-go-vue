@@ -10,10 +10,10 @@ paths:
 
 # Frontend
 
-## Keep one entry and exact page names
-This is an Inertia Vue app, not a Nuxt app. Keep the single `resources/js/app.ts` entry and let `@inertiajs/vite` resolve pages from `resources/js/pages/**/*.vue`. A Go component string such as `auth/Login` must match `resources/js/pages/auth/Login.vue` exactly, including casing; there is no manual page registry.
+## Keep entries and exact page names
+This is an Inertia Vue app, not a Nuxt app. Keep `resources/js/app.ts` as the client entry and `resources/js/ssr.ts` as the server entry. Resolve pages from `resources/js/pages/**/*.vue`. A Go component string such as `auth/Login` must match `resources/js/pages/auth/Login.vue` exactly, including casing; there is no manual page registry.
 
-Do not add Nuxt modules, AutoImport, `app.vue`, `nuxt.config.ts`, or a second SSR entry.
+Do not add Nuxt modules, AutoImport, `app.vue`, or `nuxt.config.ts`.
 
 ## Use standalone Nuxt UI
 Nuxt UI v4 runs as a standalone Vue plugin:
