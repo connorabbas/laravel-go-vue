@@ -19,6 +19,7 @@
     "customizations": {
         "vscode": {
             "extensions": [
+                "laravel.vscode-laravel",
                 "golang.go",
                 "Vue.volar",
                 "hollowtree.vue-snippets",

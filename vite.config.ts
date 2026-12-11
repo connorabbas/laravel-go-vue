@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import laravel from 'laravel-vite-plugin'
 import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus'
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
     // https://vite.dev/config/#using-environment-variables-in-config
     const env = loadEnv(mode, process.cwd(), '')
     const devPort = env.VITE_APP_PORT ? Number(env.VITE_APP_PORT) : 5173
@@ -42,6 +42,7 @@ export default defineConfig(({ mode }) => {
             }),
             tailwindcss(),
         ]),
+        ssr: isSsrBuild ? { noExternal: true } : undefined,
         server: {
             port: devPort,
             strictPort: true,
