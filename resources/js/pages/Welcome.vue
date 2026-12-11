@@ -9,26 +9,37 @@ const docs = 'https://laravel.com/go/docs'
 </script>
 
 <template>
-    <div class="flex min-h-screen flex-col items-center justify-center bg-[#FDFDFC] p-6 text-[#1b1b18]">
-        <main class="flex w-full max-w-md flex-col items-center gap-6 text-center">
-            <img
-                :src="laravel"
-                alt="Laravel"
-                class="h-12 w-auto"
-            />
-            <div class="flex flex-col gap-2">
-                <h1 class="text-xl font-medium">Laravel for Go</h1>
-                <p class="text-sm text-[#706f6c]">Inertia + Vue</p>
-            </div>
-
-            {{ props.test }}
-            <a
-                :href="docs"
-                target="_blank"
-                class="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal hover:border-[#1915014a]"
-            >
-                Documentation
-            </a>
-        </main>
-    </div>
+    <main class="flex min-h-screen items-center bg-default py-12 text-default">
+        <UContainer class="w-full max-w-lg">
+            <UCard variant="subtle">
+                <div class="flex flex-col items-start gap-6">
+                    <div class="flex w-full flex-wrap items-center justify-between gap-4">
+                        <img
+                            :src="laravel"
+                            alt="Laravel"
+                            class="h-12 w-auto dark:invert"
+                        />
+                        <UColorModeSelect aria-label="Color mode" />
+                    </div>
+                    <div class="flex flex-col items-start gap-2">
+                        <UBadge
+                            color="neutral"
+                            variant="subtle"
+                            label="Inertia + Vue"
+                        />
+                        <h1 class="text-2xl font-semibold text-highlighted">Welcome to Laravel for Go</h1>
+                        <p class="text-muted">Build your next application with Laravel for Go, Inertia, and Vue.</p>
+                    </div>
+                    <p class="text-sm text-muted">Test value: {{ props.test }}</p>
+                    <UButton
+                        :to="docs"
+                        external
+                        target="_blank"
+                        icon="i-lucide-book-open"
+                        label="Documentation"
+                    />
+                </div>
+            </UCard>
+        </UContainer>
+    </main>
 </template>
