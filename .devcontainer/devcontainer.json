@@ -1,11 +1,13 @@
+// https://aka.ms/devcontainer.json
 {
     "name": "Laravel Go",
-    "dockerComposeFile": "../docker-compose.dev.yml",
+    "dockerComposeFile": [
+        "../docker-compose.dev.yml"
+    ],
+    "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/initializeCommand.sh"],
+    "onCreateCommand": ["/bin/bash", "${containerWorkspaceFolder}/.devcontainer/onCreateCommand.sh"],
     "service": "app",
     "workspaceFolder": "/workspace",
-    "remoteUser": "developer",
-    "shutdownAction": "stopCompose",
-    "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/initializeCommand.sh"],
     "mounts": [
         "type=bind,source=${localEnv:HOME}/.ssh,target=/home/developer/.ssh,readonly",
         "type=bind,source=${localEnv:HOME}/.gitconfig,target=/home/developer/.gitconfig,readonly",
@@ -15,7 +17,6 @@
         "type=bind,source=${localEnv:HOME}/.local/share/opencode,target=/home/developer/.local/share/opencode",
         "type=bind,source=${localEnv:HOME}/.local/state/opencode,target=/home/developer/.local/state/opencode"
     ],
-    "onCreateCommand": ["/bin/bash", "${containerWorkspaceFolder}/.devcontainer/onCreateCommand.sh"],
     "customizations": {
         "vscode": {
             "extensions": [
@@ -26,33 +27,53 @@
                 "VoidZero.vite-plus-extension-pack",
                 "bradlc.vscode-tailwindcss",
                 "EditorConfig.EditorConfig",
-                "mikestead.dotenv"
+                "mikestead.dotenv",
+                "formulahendry.auto-rename-tag"
             ],
             "settings": {
                 "remote.autoForwardPorts": false,
                 "go.toolsManagement.autoUpdate": true,
-                "editor.formatOnSave": true,
+                "editor.formatOnSave": false,
                 "editor.formatOnSaveMode": "file",
-                "editor.codeActionsOnSave": {
-                    "source.fixAll.oxc": "explicit"
-                },
                 "js/ts.tsdk.path": "node_modules/typescript/lib",
                 "editor.linkedEditing": true,
                 "js/ts.preferences.quoteStyle": "single",
                 "js/ts.format.semicolons": "remove",
                 "oxc.disableNestedConfig": true,
                 "oxc.fmt.disableNestedConfig": true,
+                "[go]": {
+                    "editor.defaultFormatter": "golang.go",
+                    "editor.formatOnSave": true
+                },
                 "[javascript]": {
-                    "editor.defaultFormatter": "oxc.oxc-vscode"
+                    "editor.defaultFormatter": "oxc.oxc-vscode",
+                    "editor.formatOnSave": true,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.oxc": "explicit"
+                    }
                 },
                 "[typescript]": {
-                    "editor.defaultFormatter": "oxc.oxc-vscode"
+                    "editor.defaultFormatter": "oxc.oxc-vscode",
+                    "editor.formatOnSave": true,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.oxc": "explicit"
+                    }
                 },
                 "[vue]": {
                     "editor.defaultFormatter": "oxc.oxc-vscode",
+                    "editor.formatOnSave": true,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.oxc": "explicit"
+                    },
                     "editor.tabSize": 4
+                },
+                "[css]": {
+                    "editor.defaultFormatter": "oxc.oxc-vscode",
+                    "editor.formatOnSave": true
                 }
             }
         }
-    }
+    },
+    "remoteUser": "developer",
+    "shutdownAction": "stopCompose"
 }
