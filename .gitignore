@@ -16,6 +16,11 @@
 /node_modules
 /public/build
 /public/hot
+
+# Auto-generated type declarations
+/auto-imports.d.ts
+/components.d.ts
+/resources/js/types/nuxt-ui.d.ts
 /storage/framework/air
 /storage/framework/air-queue
 Thumbs.db
